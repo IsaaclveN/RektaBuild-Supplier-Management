@@ -90,7 +90,7 @@ plugins {
 def isWorktree = file('.git').isFile()
 
 generateGitProperties {
-    onlyIf { !isWorktree }
+    onlyIf { false }  // Disabled for compatibility
 }
 
 task generateGitPropertiesWithinWorktree {
@@ -110,7 +110,7 @@ task generateGitPropertiesWithinWorktree {
         ].join('\n') + '\n'
     }
 }
-classes.dependsOn "generateGitPropertiesWithinWorktree"
+// classes.dependsOn "generateGitPropertiesWithinWorktree"  // Disabled for compatibility
 
 // prevent warfile issues by applying this before `asset-pipeline`. OBGM-353
 apply plugin: 'org.grails.grails-web'

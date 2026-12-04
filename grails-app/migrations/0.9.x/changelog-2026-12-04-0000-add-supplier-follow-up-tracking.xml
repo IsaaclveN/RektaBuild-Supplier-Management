@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9 http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+
+    <!-- Add expectedDeliveryDate to order table -->
+    <changeSet author="devin" id="2026-12-04-0000-add-expected-delivery-date-to-order">
+        <addColumn tableName="order">
+            <column name="expected_delivery_date" type="datetime"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- Create purchase_order_follow_up table -->
+    <changeSet author="devin" id="2026-12-04-0001-create-table-purchase-order-follow-up">
+        <createTable tableName="purchase_order_follow_up">
+            <column name="id" type="varchar(36)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="order_id" type="varchar(36)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="follow_up_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="next_follow_up_date" type="datetime"/>
+            <column name="notes" type="text"/>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="followed_by" type="varchar(36)"/>
+            <column name="created_by" type="varchar(36)"/>
+            <column name="updated_by" type="varchar(36)"/>
+            <column name="date_created" type="datetime"/>
+            <column name="last_updated" type="datetime"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="purchase_order_follow_up"
+            baseColumnNames="order_id"
+            constraintName="fk_purchase_order_follow_up_order"
+            referencedTableName="order"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+            baseTableName="purchase_order_follow_up"
+            baseColumnNames="followed_by"
+            constraintName="fk_purchase_order_follow_up_followed_by"
+            referencedTableName="person"
+            referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+            baseTableName="purchase_order_follow_up"
+            baseColumnNames="created_by"
+            constraintName="fk_purchase_order_follow_up_created_by"
+            referencedTableName="person"
+            referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+            baseTableName="purchase_order_follow_up"
+            baseColumnNames="updated_by"
+            constraintName="fk_purchase_order_follow_up_updated_by"
+            referencedTableName="person"
+            referencedColumnNames="id"/>
+    </changeSet>
+
+    <!-- Create indexes for purchase_order_follow_up -->
+    <changeSet author="devin" id="2026-12-04-0003-create-indexes-purchase-order-follow-up">
+        <createIndex tableName="purchase_order_follow_up" indexName="idx_purchase_order_follow_up_order_id">
+            <column name="order_id"/>
+        </createIndex>
+
+        <createIndex tableName="purchase_order_follow_up" indexName="idx_purchase_order_follow_up_follow_up_date">
+            <column name="follow_up_date"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

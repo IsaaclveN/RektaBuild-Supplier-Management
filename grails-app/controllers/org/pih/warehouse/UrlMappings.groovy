@@ -953,6 +953,47 @@ class UrlMappings {
             action = [GET: "read", DELETE: "delete"]
         }
 
+        // Purchase Order Follow-up endpoints (UI)
+        "/purchaseOrderFollowUp/list/$orderId?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [GET: "list"]
+        }
+
+        "/purchaseOrderFollowUp/create/$orderId?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [GET: "create"]
+        }
+
+        "/purchaseOrderFollowUp/save/$orderId?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [POST: "save"]
+        }
+
+        "/purchaseOrderFollowUp/edit/$id?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [GET: "edit"]
+        }
+
+        "/purchaseOrderFollowUp/update/$id?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [POST: "update"]
+        }
+
+        "/purchaseOrderFollowUp/delete/$id?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [GET: "delete", POST: "delete"]
+        }
+
+        "/purchaseOrderFollowUp/complete/$id?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [POST: "complete"]
+        }
+
+        "/purchaseOrderFollowUp/defer/$id?" {
+            controller = { "purchaseOrderFollowUp" }
+            action = [POST: "defer"]
+        }
+
         /**
          * Products Configuration API endpoints
          */

@@ -72,6 +72,7 @@ class Order implements Serializable, Historizable {
     Date dateApproved
     Date dateOrdered
     Date dateCompleted
+    Date expectedDeliveryDate  // Expected delivery date for Supplier → Inventory handoff
 
     PaymentMethodType paymentMethodType
     PaymentTerm paymentTerm
@@ -137,6 +138,7 @@ class Order implements Serializable, Historizable {
             events: Event,
             orderAdjustments: OrderAdjustment,
             eventLogs: EventLog,
+            purchaseOrderFollowUps: PurchaseOrderFollowUp,
     ]
     static hasOne = [picklist: Picklist]
     static mapping = {
@@ -148,6 +150,7 @@ class Order implements Serializable, Historizable {
         events cascade: "all-delete-orphan"
         eventLogs(joinTable: [name: 'order_event_log', key: 'order_id', column: 'event_log_id'],
                   cascade: "all-delete-orphan")
+        purchaseOrderFollowUps cascade: "all-delete-orphan"
     }
 
     static constraints = {
@@ -173,6 +176,7 @@ class Order implements Serializable, Historizable {
         dateApproved(nullable: true)
         completedBy(nullable: true)
         dateCompleted(nullable: true)
+        expectedDeliveryDate(nullable: true)
         paymentMethodType(nullable: true)
         paymentTerm(nullable: true)
         picklist(nullable: true)

@@ -13,6 +13,9 @@
             <g:message code="application.branchName.label"/>: <b>${ConfigHelper.getBranchName(gitProperties)}</b>&nbsp;&nbsp; | &nbsp;&nbsp;
             <g:message code="application.buildNumber.label"/>: <b><a href="https://github.com/openboxes/openboxes/commit/${gitProperties?.commitId}">${gitProperties?.shortCommitId}</a></b>&nbsp;&nbsp; | &nbsp;&nbsp;
         </g:if>
+        <g:if test="${!gitProperties}">
+            <g:message code="application.buildNumber.label"/>: <b>unknown</b>&nbsp;&nbsp; | &nbsp;&nbsp;
+        </g:if>
 		<g:message code="application.environment.label"/>: <b>${grails.util.Environment?.current?.name}</b> &nbsp;&nbsp; | &nbsp;&nbsp;
 		<g:message code="application.buildDate.label"/>: <b>${g.meta(name: "build.time") ?: g.message(code: "application.realTimeBuild.label")}</b>
     </div>

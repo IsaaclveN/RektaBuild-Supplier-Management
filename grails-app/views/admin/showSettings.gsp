@@ -87,7 +87,7 @@
                                     </label>
                                 </td>
                                 <td class="value">
-                                    ${gitProperties.shortCommitId}
+                                    ${gitProperties?.shortCommitId ?: 'unknown'}
                                 </td>
                             </tr>
                             <tr class="prop">

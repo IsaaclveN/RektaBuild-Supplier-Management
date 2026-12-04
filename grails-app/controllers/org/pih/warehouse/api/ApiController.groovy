@@ -166,9 +166,9 @@ class ApiController {
         boolean isUserManager = userService.getEffectiveRoles(user).any { managerRoles.contains(it.roleType) }
         def supportedActivities = location.supportedActivities ?: location.locationType.supportedActivities
         boolean isImpersonated = session.impersonateUserId ? true : false
-        def buildNumber = gitProperties.shortCommitId
+        def buildNumber = gitProperties?.shortCommitId ?: 'unknown'
         def buildDate = grailsApplication.metadata.getProperty('build.time') ?: messageSource.getMessage('application.realTimeBuild.label', null, currentLocale)
-        def branchName = ConfigHelper.getBranchName(gitProperties)
+        def branchName = gitProperties ? ConfigHelper.getBranchName(gitProperties) : 'unknown'
         def grailsVersion = grailsApplication.metadata.getProperty('info.app.grailsVersion')
         def appVersion = grailsApplication.metadata.getProperty('info.app.version')
         def environment = Environment.current

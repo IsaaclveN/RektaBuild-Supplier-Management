@@ -248,6 +248,11 @@
                                             <warehouse:message code="invoices.label"/>
                                         </a>
                                     </li>
+                                    <li>
+                                    <a href="${request.contextPath}/purchaseOrderFollowUp/list/${orderInstance.id}">
+                                            <warehouse:message code="purchaseOrderFollowUp.label" default="Follow-ups"/>
+                                        </a>
+                                    </li>
                                 </g:if>
                                 <li>
                                     <a href="${request.contextPath}/order/orderDocuments/${orderInstance.id}">
